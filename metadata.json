@@ -1,0 +1,6 @@
+{
+  "name": "ChemEaset",
+  "description": "ChemEaset (pronounced Chemist) — Offline-ready interactive chemistry solver game, full derivation pyramid calculator, unit converter, and virtual bonding & titration studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

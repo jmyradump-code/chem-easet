@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --ce-primary: #0D9488;
+  --ce-primary-dark: #0F766E;
+  --ce-primary-soft: #CCFBF1;
+  --ce-accent-coral: #F97316;
+  --ce-accent-rose: #FB7185;
+  --ce-accent-sky: #0EA5E9;
+  --ce-accent-lavender: #8B5CF6;
+  --ce-accent-amber: #F59E0B;
+  --ce-bg: #F3FBF9;
+  --ce-bg-alt: #EAF7F5;
+  --ce-surface: #FFFFFF;
+  --ce-border: #99E2D8;
+  --ce-shadow-tint: #0F766E;
+  --ce-font-main: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-palette="lagoon-sky"] {
+  --ce-primary: #0284C7;
+  --ce-primary-dark: #0369A1;
+  --ce-primary-soft: #E0F2FE;
+  --ce-bg: #F2F9FD;
+  --ce-bg-alt: #E5F4FC;
+  --ce-border: #93D5FA;
+  --ce-shadow-tint: #0369A1;
+}
+
+[data-palette="aqua-lavender"] {
+  --ce-primary: #0D9488;
+  --ce-primary-dark: #6D28D9;
+  --ce-primary-soft: #EDE9FE;
+  --ce-bg: #F6F5FE;
+  --ce-bg-alt: #EEECFD;
+  --ce-border: #C4B5FD;
+  --ce-shadow-tint: #5B21B6;
+}
+
+[data-palette="mint-amber"] {
+  --ce-primary: #059669;
+  --ce-primary-dark: #047857;
+  --ce-primary-soft: #FEF3C7;
+  --ce-bg: #F4FBF6;
+  --ce-bg-alt: #E8F7EC;
+  --ce-border: #86EFAC;
+  --ce-shadow-tint: #047857;
+}
+
+[data-font="poppins"] {
+  --ce-font-main: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-font="poppins-rounded"] {
+  --ce-font-main: "Poppins", "Quicksand", ui-rounded, system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+[data-font="mono-lab"] {
+  --ce-font-main: "JetBrains Mono", "Poppins", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--ce-font-main);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--ce-bg);
+    color: #0F2A2A;
+    overflow-x: hidden;
+    font-family: var(--ce-font-main);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile 3D Cute Card & Button Depth */
+.ce-card-3d {
+  background: var(--ce-surface);
+  border: 2px solid color-mix(in srgb, var(--ce-border) 75%, white);
+  box-shadow:
+    0 6px 0 color-mix(in srgb, var(--ce-border) 65%, transparent),
+    0 12px 24px -8px rgba(15, 42, 42, 0.12);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.ce-card-3d:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 0 color-mix(in srgb, var(--ce-primary) 26%, transparent),
+    0 16px 30px -10px rgba(15, 42, 42, 0.16);
+}
+
+[data-depth="flat"] .ce-card-3d,
+[data-depth="flat"] .ce-card-3d:hover {
+  box-shadow: 0 2px 8px rgba(15, 42, 42, 0.06);
+  transform: none;
+}
+
+.ce-btn-3d {
+  box-shadow: 0 4px 0 rgba(15, 42, 42, 0.18), 0 6px 14px -4px rgba(13, 148, 136, 0.25);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease, filter 140ms ease;
+}
+
+.ce-btn-3d:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 6px 0 rgba(15, 42, 42, 0.2), 0 10px 18px -4px rgba(13, 148, 136, 0.32);
+}
+
+.ce-btn-3d:active:not(:disabled) {
+  transform: translateY(2px) scale(0.985);
+  box-shadow: 0 2px 0 rgba(15, 42, 42, 0.2);
+}
+
+[data-depth="flat"] .ce-btn-3d,
+[data-depth="flat"] .ce-btn-3d:hover:not(:disabled) {
+  box-shadow: 0 1px 3px rgba(15, 42, 42, 0.1);
+  transform: none;
+}
+
+/* Interactive pop-ups on hoverable controls */
+.ce-pop-hover {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+.ce-pop-hover:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes bubbleRise {
+  0% { transform: translateY(4px) scale(0.9); opacity: 0.4; }
+  50% { transform: translateY(-7px) scale(1.06); opacity: 0.95; }
+  100% { transform: translateY(-16px) scale(0.85); opacity: 0; }
+}
+
+@keyframes cursorBurst {
+  0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
+}
+
+@keyframes heartbeatPop {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.26); }
+  38% { transform: scale(0.95); }
+  58% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+@keyframes starShineSpin {
+  0% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+  35% { transform: scale(1.28) rotate(28deg); filter: brightness(1.35) drop-shadow(0 0 8px rgba(245, 158, 11, 0.75)); }
+  70% { transform: scale(1.1) rotate(-14deg); filter: brightness(1.2); }
+  100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+}
+
+@keyframes bulbIdeaGlow {
+  0% { transform: scale(1) translateY(0); filter: brightness(1); }
+  30% { transform: scale(1.25) translateY(-3px); filter: brightness(1.4) drop-shadow(0 0 10px rgba(250, 204, 21, 0.85)); }
+  65% { transform: scale(1.08) translateY(-1px); filter: brightness(1.2); }
+  100% { transform: scale(1) translateY(0); filter: brightness(1); }
+}
+
+@keyframes slideDownFade {
+  0% { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+.animate-bubble {
+  animation: bubbleRise 2.4s ease-in-out infinite;
+}
+
+.animate-cursor-burst {
+  animation: cursorBurst 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-heartbeat-pop {
+  animation: heartbeatPop 580ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-star-shine {
+  animation: starShineSpin 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-bulb-idea {
+  animation: bulbIdeaGlow 580ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-slide-down {
+  animation: slideDownFade 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-bubble,
+  .animate-cursor-burst,
+  .animate-heartbeat-pop,
+  .animate-star-shine,
+  .animate-bulb-idea,
+  .animate-slide-down {
+    animation: none;
+  }
+}
+
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}

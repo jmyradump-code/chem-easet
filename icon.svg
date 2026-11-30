@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14B8A6" />
+      <stop offset="55%" stop-color="#0D9488" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+    <linearGradient id="cOuter" x1="28" y1="22" x2="96" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#CCFBF1" />
+    </linearGradient>
+    <linearGradient id="coralBead" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#FB7185" />
+    </linearGradient>
+    <linearGradient id="amberBead" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <!-- 3D Rounded Tile -->
+  <rect x="6" y="8" width="116" height="116" rx="30" fill="#0F766E" />
+  <rect x="6" y="4" width="116" height="114" rx="30" fill="url(#bgGrad)" />
+  <rect x="12" y="10" width="104" height="102" rx="25" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2" />
+
+  <!-- Subtle hexagonal benzene watermark -->
+  <polygon points="64,22 92,38 92,74 64,90 36,74 36,38" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="3" fill="none" />
+
+  <!-- Bold Glass-Tube 'C' Chemistry Solver Emblem -->
+  <path
+    d="M 88 38 C 78 26, 52 24, 38 38 C 24 52, 24 74, 38 88 C 52 102, 78 100, 88 88"
+    stroke="#0F766E"
+    stroke-width="22"
+    stroke-linecap="round"
+    opacity="0.35"
+    transform="translate(0,4)"
+  />
+  <path
+    d="M 88 38 C 78 26, 52 24, 38 38 C 24 52, 24 74, 38 88 C 52 102, 78 100, 88 88"
+    stroke="url(#cOuter)"
+    stroke-width="20"
+    stroke-linecap="round"
+  />
+  <!-- Inner glowing reagent channel inside the C -->
+  <path
+    d="M 86 40 C 77 30, 54 28, 41 41 C 29 53, 29 73, 41 85 C 54 98, 77 96, 86 86"
+    stroke="#2DD4BF"
+    stroke-width="6.5"
+    stroke-linecap="round"
+  />
+
+  <!-- Molecular Terminal Atoms capping the C & Flask Nucleus -->
+  <circle cx="88" cy="38" r="10.5" fill="url(#coralBead)" stroke="#FFFFFF" stroke-width="3" />
+  <circle cx="88" cy="88" r="10.5" fill="url(#amberBead)" stroke="#FFFFFF" stroke-width="3" />
+
+  <!-- Center Cute Flask Core inside the C opening -->
+  <path d="M62 50 L62 57 L54 71 C52.5 73.5 54 77 57.5 77 L74.5 77 C78 77 79.5 73.5 78 71 L70 57 L70 50 Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M57 67 Q66 64 75 67 L77.2 71.4 C78 73.2 76.8 75 74.2 75 L57.8 75 C55.2 75 54 73.2 54.8 71.4 Z" fill="#8B5CF6" />
+  <rect x="60" y="47" width="12" height="3.5" rx="1.7" fill="#CCFBF1" />
+  <circle cx="66" cy="41" r="2.6" fill="#FFFFFF" opacity="0.9" />
+  <circle cx="72" cy="36" r="1.9" fill="#FDE047" />
+</svg>
